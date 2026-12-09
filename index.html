@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keys as Strokes</title>
+  <style>
+    /* Embed the supplied font so the page can load it when opened directly from disk. */
+    @font-face {
+      font-family: "Axo Book";
+      src: url("data:font/otf;base64,T1RUTwAKAIAAAwAgQ0ZGIE5Nw3sAAAbEAAAXcEdQT1M+/0McAAAeNAAACmxPUy8yeqtYBgAAAhwAAABgY21hcAJ+AXIAAAZA\
+AAAAYmhlYWQma3VSAAAAtAAAADZoaGVhBvUDVQAAAfgAAAAkaG10eJO8DEUAAADsAAABDG1heHAAQ1AAAAAArAAAAAZuYW1l\
+gSXqDgAAAnwAAAPBcG9zdP9DAF8AAAakAAAAIAAAUAAAQwAAAAEAAAABAAAHC/69Xw889QADA+gAAAAA4iSZOwAAAADiJJk7\
+/2r/LwOhAskAAAAHAAIAAAAAAAACwABNAM0AAAKuACkCJwBKAs8AJwJxAE0B+ABNAfgATQLbACcC+QBNAPIASgHbACUCXQBN\
+AeAATQOHADAC+QBNAxcAJwH0AE0DFwAnAhUATQIuADQCEwAgAtwAPwK0ACwDzAAsAsEAOAKlACoCwgAxAeEAMAJvADkCIAAk\
+Am8AJwJNACUCDgAQAm0AJQIcADsA4AA1AOD/agH/ADsA3AA/A2MAOwIcADsCWQAkAm8AOwJvACUBkwA7AcAAKAIlAA4CFgA0\
+Ae4AJwM8ACYCOwAqAe8AJwIQACQCMQAxAe0APAIxADACMQA2AjEAHQIxADQCMQAwAjEAPwIxAC8CMQAvANIAKADhAAkBcAAy\
+AAEAAAOs/zgAPAPM/2oADQOhAAEAAAAAAAAAAAAAAAAAAABDAAQCNAHCAAUBBAKKAlgAAABLAooCWAAAAV4AXwFhAAACDwYC\
+AgIDAgsEAAAAAwAAAAAAAAAAAAAAAEFCWU0AwAAgAHoDrP84ADwDrADcAAAAAQAAAAAB9AK8AAAAIAACAAAAHAFWAAEAAAAA\
+AAAAPwAAAAEAAAAAAAEADQA/AAEAAAAAAAIABwBMAAEAAAAAAAMAGQBTAAEAAAAAAAQADQA/AAEAAAAAAAUADQBsAAEAAAAA\
+AAYADQB5AAEAAAAAAAgABQCGAAEAAAAAAAkADACLAAEAAAAAAAsACQCXAAEAAAAAAAwADgCgAAEAAAAAAA4AFQCuAAEAAAAA\
+ABAACADDAAEAAAAAABEABADLAAMAAQQJAAAAfgDPAAMAAQQJAAEAGgFNAAMAAQQJAAIADgFnAAMAAQQJAAMAMAF1AAMAAQQJ\
+AAQAGgGlAAMAAQQJAAUAGgG/AAMAAQQJAAYAGgGlAAMAAQQJAAgACgHZAAMAAQQJAAkAGAHjAAMAAQQJAAsAEgH7AAMAAQQJ\
+AAwAHAINAAMAAQQJAA4AKgIpAAMAAQQJABAAEAJTAAMAAQQJABEACAJjQ29weXJpZ2h0IChjKSAyMDI0IENoYXJsZXMgTWF6\
+jiBhbmQgQWJ5bWUuIEFsbCByaWdodHMgcmVzZXJ2ZWQuQXhvVFJJQUwgQm9va1JlZ3VsYXIxLjAwMDtBQllNOyBBeG9UUklB\
+TC1Cb29rVmVyc2lvbiAxLjAwMEF4b1RSSUFMLUJvb2tBYnltZUNoYXJsZXMgTWF6jmFieW1lLm5ldG1hemUtc3VuaWVyLmNj\
+YWJ5bWUubmV0L2luZm9ybWF0aW9uQXhvVFJJQUxCb29rAEMAbwBwAHkAcgBpAGcAaAB0ACAAKABjACkAIAAyADAAMgA0ACAA\
+QwBoAGEAcgBsAGUAcwAgAE0AYQB6AOkAIABhAG4AZAAgAEEAYgB5AG0AZQAuACAAQQBsAGwAIAByAGkAZwBoAHQAcwAgAHIA\
+ZQBzAGUAcgB2AGUAZAAuAEEAeABvAFQAUgBJAEEATAAgAEIAbwBvAGsAUgBlAGcAdQBsAGEAcgAxAC4AMAAwADAAOwBBAEIA\
+WQBNADsAQQB4AG8AVABSAEkAQQBMAC0AQgBvAG8AawBBAHgAbwBUAFIASQBBAEwALQBCAG8AbwBrAFYAZQByAHMAaQBvAG4A\
+IAAxAC4AMAAwADAAQQBiAHkAbQBlAEMAaABhAHIAbABlAHMAIABNAGEAegDpAGEAYgB5AG0AZQAuAG4AZQB0AG0AYQB6AGUA\
+LQBzAHUAbgBpAGUAcgAuAGMAYwBhAGIAeQBtAGUALgBuAGUAdAAvAGkAbgBmAG8AcgBtAGEAdABpAG8AbgBBAHgAbwBUAFIA\
+SQBBAEwAQgBvAG8AawAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQATgAAAA4ACAACAAYAIAAuADkAWgB6AKD//wAAACAALAAw\
+AEEAYQCg////4QAAAAb/wf+7/2EAAQAAAAwAAAAAAAAAAAAAAEEAQgBAAAAAAwAAAAAAAP9AAF8AAAAAAAAAAAAAAAAAAAAA\
+AAAAAAEABAIAAQEBDkF4b1RSSUFMLUJvb2sAAQEBKPgPAPgbAfgcAvgdBPuDDAPqDAT7Kvtl+jX5XQX3Mw/3RhG8HBRsEgAD\
+AQFCT1VDb3B5cmlnaHQgXChjXCkgMjAyNCBDaGFybGVzIE1hel8gYW5kIEFieW1lLiBBbGwgcmlnaHRzIHJlc2VydmVkLkF4\
+b1RSSUFMIEJvb2sobnVsbCkAAAEAAQAAIhkAQhkAEQkADwAADQEAQwIAAQB7AH4A3AE6AYoBxgHoAgkCZgKQAp8C3wMyA0sD\
+twQNBDEEaQTEBSAFlQW2BfUGOAa+Bx8HZAewCDAIbAjDCQ4JcQm8CjQKZQp9CrwLDQseC1YLdgu5C/sMSwyPDQMNTg2PDboN\
+/Q5uDsgPFA9gD5wQAhB1ENMRPxGiEeMSXxLDEuETGBMw84vZ+LTZAdjZ+B7ZA9iyFXWdeqAe+GsGlpWQkpIfkpKQlZYa+QAH\
+loaVhJIekoSBkIAb/GsGdnl6dR+Li4uKGv0AB4uLi4se2ekV+EMH9yr7awUs96QV97AG+yL7YAX7IfvoFfch91/3IftfBS33\
+pBX3KvdrBfxDBw78Hw7hoHb3Qur4Q3cBtPjwA+QWn5yYnpEfyPciBffABsj7IgV5kZx9oDQKkYmRiZAf+5L48AWehHqYdxt2\
+en54hR/7kvzxBYmGiYaFGnGhdqUe9yT3oRX3AveU9wL7lAUOWmEKEtXq92/rPOsT9PcNFvdOBvcI2d73Cc9ww1+tHxP4ra6f\
+vMUa9wk83vsIHvs8VQoT9CgKu+oV92T3HQfMrWVKSmpjSh/7HvfDFfdjBxP49wwGzqtiS0trZUgfDvcLXwoD+Oj3SRVOW0dp\
+Nxv7KfsC9wP3Lfct9wIuCt/PaE5ECpWFlB/aSii/+wNdCvta9zT7NfdZ9wPuvtrMH5GUj5WXGqV2oXB8fYOAgx4OpIvq+JLq\
+Adjq99HsA/cQFvcsBvdJ9xX3NvdQ90/7Ffc3+0kf+yxCCuoV+JLzB/cT4SD7KPspNCH7Eh8OK2EKAdjqA/cQFvevJgr7f/dk\
+938mCvt/92P3fyYK+69ACiugdvfD6vdj6gHY6gMjCveU935RCvt+92P3fk8K+65ACvcXger4puoBsu34V+wD+CDgFfsp+wL3\
+BPct9y33Ai4K389oT0QKloWTH9pKJ777Al0K+1n3NPs391n3AequwckfmJaVmpwa90wHpnWhcHB2dXAe+zkHaF1KdjobDvc1\
+oHb3w+r3wncB2Or4NuoDIwr3lPg2+5QsCiQKHvjyIQr7k/w295M4Cvv6IgrV6gP3DSAK+PI4CvsRger4+3cB99LqA/dh4BVl\
+c5uqeh+agnyVeRtydXZxgo6Cj4QfVqzBYdUb9wjn3fcfH/hOIQr8TgczXmVHHg6Qm3aldvlQd6N3EtjqE1gjCveSBxOY98f7\
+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\
+NU5aPz5RvOEeDqB2+PHqAcr4VwP3ABabnJSdkh/3/fj0BY+QjJKSGqR4oHEe+/kGcXZ1cS0KH/emBvvR/K4Fh4WJgoQacp93\
+pB4Oger3h+r3VOoSuu097fd87T3tE/L3rOAVOVa81dHAvd3dwllFQlRZOR/7ffcPFfsN9Sr3E/cS9wHs9w3QZshUsh4T7Leu\
+p77DGvcCJtz7BvsHKTn7AVOnWLZpHhPyVGNnTkYaE+z3CvfLFca2sNPTuGZQUl5kQ0RfssQeDp5295nk96LqAbrs96TsA/et\
++V0V+xglKPsX+wvlIvcQl5aMjJYf+zH7VAWGhYiCghpyoHWlnpmVmZIe92v3lwWzxLTE4xr3Fifv+xge+x37ehXhyLzX2MVa\
+NUFITkY8UsTZHg78Gov3FwGz9xcD9Bauqqiwr2yoaGZvbmdmp26wHw78C/sx97UBlPc6A97xFUT7VwWJhoqFhRpxoHamn5yX\
+nZIe0vdXBY2QjJGRGqV2oHB3en95hB4O+3z3keoBvfefA/eh9/AV+z9QCvc/TwoOgZX4iJX3UpUG+2aVB/tclfdIlfiIlfdS\
+i5WLCB6gN/8MCYsMC+oK6gv4xRT47BW8EwBDAgABAAYACgARABYAGwAgACsALwAzADkAPQBEAEgATQBSAFYAYQBkAGsAcQB3\
+AH0AoACuALEAxADTANcA6QDzAPsBCQEMARUBGQEjAS8BNAFBAU8BXQFhAWoBdwF9AYkBlQGZAaQBqAGzAb4ByAHQAdgB4gHq\
+AfQB/gIIAhICHAIlAi4CNwJAAkkWJAofCwdYCgugdvlQdwEL9xAgCguloaClC3F2dnELBqWgoKWldqFxHwsHVwoLLQoeCxum\
+oKCmCywKHgvRSSgmRUoLBy0KC3GgdqUL9wT3KQs/Ch4OB6V2oHFxdXZxHgsoCg4WpaGgph8LBYSDh4ELG6WgoKULG6agoaUL\
+Xwr4mu0D+CDhFfsq+wH3BPcs9y73AfcD9yr3KvcB+wP7Lguih3edc0oKJAoe93wHCwc7ChVppXGtrKalraxwpmppcXBqHg4V\
+7tHN7uorCiwoRczwHg5MCjEK91v7M/c1+1r7Wvsz+zX7Wx4OIQr88QdwoHalCyQKH/gqIQoL47u71dG0ZEAe+5IsCgtFCg59\
+eIUf+xFZCgtFCrsLB7phUKdCG14KC7sfgJOZg5o1CpeHC1UKKAoLH/cw/CUFdpKee6MbDnfv9wwSwPcM+wDqE+gLoHb4M+qB\
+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") format("opentype");
+      font-weight: 400;
+    }
+    :root {
+      color-scheme: light; color: #181818; background: #fff;
+      font-family: "Axo Book", "AxoTRIAL Book", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100vh; height: 100dvh;
+      display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .view-controls {
+      display: grid; justify-items: center;
+      padding: 8px 12px 6px;
+    }
+    #keyboard-outline-toggle {
+      display: flex; align-items: center; justify-content: flex-start;
+      --toggle-width: 86.25px;
+      --toggle-height: 45px;
+      width: var(--toggle-width); height: var(--toggle-height); padding: 5.625px;
+      border: 0; border-radius: 999px; background: #757575; cursor: pointer;
+    }
+    #keyboard-outline-toggle::before {
+      content: ""; width: 33.75px; height: 33.75px;
+      border-radius: 50%; background: white;
+    }
+    #keyboard-outline-toggle[aria-checked="true"] {
+      background: #00f83a;
+    }
+    #keyboard-outline-toggle[aria-checked="true"]::before {
+      transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #keyboard-outline-toggle { transition: background-color 220ms ease-in-out; }
+      #keyboard-outline-toggle::before { transition: transform 220ms ease-in-out; }
+    }
+    .hide-keyboard-outlines .typewriter-keyboard,
+    .hide-keyboard-outlines #drawing .drawing-keys,
+    .hide-keyboard-outlines #drawing .drawing-crosses,
+    .hide-keyboard-outlines #drawing-hint,
+    .hide-keyboard-outlines #game-keys { display: none; }
+    main { position: relative; overflow: hidden; }
+    main > section { position: absolute; inset: 0; }
+    #drawing:not([hidden]), #game:not([hidden]) {
+      display: grid; place-items: center; container-type: size;
+    }
+    #drawing:focus, #game:focus { outline: none; }
+    .drawing-layout {
+      width: min(100%, calc(100cqh * 1950 / 530));
+      margin: 0;
+    }
+    #drawing svg, #game svg { display: block; width: 100%; height: auto; }
+    .drawing-keys { fill: #f0f0f0; fill-opacity: 0.5; }
+    .typewriter-cross { fill: none; stroke: #f00; stroke-width: 5; }
+    .drawing-cross, .game-key-cross, .game-bomb-cross {
+      fill: none; stroke: #f00; stroke-width: 6; stroke-linecap: round;
+    }
+    #drawing-hint { fill: #b0b0b0; font-size: 34px; }
+    .game-layout {
+      width: min(100%, calc(max(0px, 100cqh - 90px) * 1950 / 530));
+      margin: 0;
+    }
+    .game-key { fill: #e9e9e9; }
+    .game-key-inactive { fill: #f6f6f6; }
+    #game-board { pointer-events: none; }
+    .game-endpoint { fill: #007b42; font-size: 21px; text-anchor: middle; }
+    .game-bomb { fill: #f00; }
+    .game-bomb-cross { stroke: white; }
+    #game-head { fill: #00f83a; stroke: none; }
+    #game-instructions, #game-status { margin: 8px 12px; text-align: center; }
+    #game-instructions { font-size: 14px; }
+    #game-status { min-height: 1.5em; font-size: 16px; }
+    #game-result:not([hidden]) {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: rgb(0 0 0 / 53%);
+    }
+    #game-result-card {
+      display: grid; place-items: center;
+      width: min(88cqw, 54rem, 115cqh); aspect-ratio: 10 / 7;
+      border-radius: 16% / 23%; background: #f00; color: white;
+      font-size: min(13cqw, 9rem, 17cqh); line-height: 1;
+      transform: scale(0.4);
+    }
+    #game-result[data-result="success"] #game-result-card { background: #00f83a; }
+    #typed-text {
+      position: absolute; inset: 5px 100px auto 12px; z-index: 1;
+      min-height: 1.16em; max-height: calc(30dvh - 9px); overflow: auto;
+      font-size: clamp(24px, 3vw, 46px); line-height: 1.16;
+      white-space: break-spaces; word-break: break-all; outline: 0;
+      caret-color: #181818; scrollbar-width: none;
+    }
+    #export, #export-frame, #game-restart {
+      position: absolute; z-index: 2; top: 12px; right: 12px; padding: 4px 0; border: 0;
+      background: transparent; color: #f00; font-family: inherit;
+      font-size: clamp(18.75px, 3.75vw, 25px); line-height: 1.2;
+      white-space: nowrap; cursor: pointer;
+    }
+    #export:disabled { color: #777; cursor: default; }
+    #paper { position: absolute; inset: 30dvh 0 0; overflow: auto; scrollbar-gutter: stable; }
+    #keyboard { display: block; width: 100%; }
+    .glyph-cell {
+      fill: none; stroke: #b0b0b0; stroke-width: 1px;
+      stroke-dasharray: 5px 4px; vector-effect: non-scaling-stroke;
+    }
+    #mode-switch:not([hidden]) {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 150px));
+      justify-content: center; gap: 12px;
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+    }
+    #mode-switch button {
+      border: 0; border-radius: 999px; padding: 10px 12px;
+      background: #757575; color: white; cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(15px, 3vw, 20px);
+      line-height: 1.2;
+    }
+    #mode-switch button[aria-pressed="true"] { background: #f00; }
+    #mode-switch button:focus-visible, #export:focus-visible, #export-frame:focus-visible,
+    #game-restart:focus-visible, #keyboard-outline-toggle:focus-visible {
+      outline: 2px solid #181818; outline-offset: 3px;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      #mode-switch button:hover { animation: shake 280ms ease-in-out; }
+    }
+    @keyframes shake {
+      25% { transform: translateX(-4px) rotate(-3deg); }
+      50% { transform: translateX(4px) rotate(3deg); }
+      75% { transform: translateX(-2px) rotate(-1deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="view-controls">
+    <button id="keyboard-outline-toggle" type="button" role="switch" aria-checked="true"
+            aria-label="Show keyboard outlines" title="Show keyboard outlines"></button>
+  </header>
+  <main>
+    <section id="typewriter" aria-label="Typewriter" hidden>
+      <div id="typed-text" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true"
+           aria-label="Type here" spellcheck="false" autocapitalize="off" autocorrect="off"></div>
+      <div id="paper" role="region" aria-label="Keystroke preview">
+        <svg id="keyboard" viewBox="10 10 1940 514" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <g id="typewriter-guides">
+              <g class="drawing-keys"></g>
+              <g class="drawing-crosses"></g>
+            </g>
+          </defs>
+          <g id="keystroke-preview"></g>
+        </svg>
+      </div>
+      <button id="export" type="button" aria-label="Export SVG" disabled>Export</button>
+    </section>
+    <section id="drawing" tabindex="-1" aria-label="Drawing" aria-describedby="drawing-hint">
+      <figure class="drawing-layout">
+        <svg id="drawing-canvas" viewBox="0 0 1950 530" aria-hidden="true">
+          <g class="drawing-keys"></g>
+          <text id="drawing-hint" text-anchor="middle" dominant-baseline="central"
+                lengthAdjust="spacingAndGlyphs">Press Space to start a new stroke.</text>
+          <g class="drawing-ink"></g>
+          <g class="drawing-crosses"></g>
+        </svg>
+      </figure>
+      <button id="export-frame" type="button">Export</button>
+    </section>
+    <section id="game" tabindex="-1" aria-label="Game" aria-describedby="game-instructions" hidden>
+      <figure class="game-layout">
+        <figcaption id="game-instructions">Press nearby keys to draw from START to FINISH. Avoid the red bombs. Press Space to restart.</figcaption>
+        <svg id="game-board" viewBox="0 0 1950 530" aria-hidden="true">
+          <g id="game-keys"></g>
+          <g id="game-markers"></g>
+          <g id="game-bombs"></g>
+          <g id="game-ink"></g>
+          <circle id="game-head" r="10"></circle>
+        </svg>
+        <p id="game-status" role="status"></p>
+      </figure>
+      <div id="game-result" aria-hidden="true" hidden>
+        <div id="game-result-card"></div>
+      </div>
+      <button id="game-restart" type="button">Restart</button>
+    </section>
+  </main>
+  <nav id="mode-switch" aria-label="Mode">
+    <button type="button" aria-controls="typewriter" aria-pressed="false">Typewriter</button>
+    <button type="button" aria-controls="drawing" aria-pressed="true">Drawing</button>
+    <button type="button" aria-controls="game" aria-pressed="false">Game!</button>
+  </nav>
+  <script src="keyboard-geometry.js"></script>
+  <script>
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const paper = document.querySelector('#paper');
+    const typedText = document.querySelector('#typed-text');
+    const keyboard = document.querySelector('#keyboard');
+    const previewLayer = document.querySelector('#keystroke-preview');
+    const exportButton = document.querySelector('#export');
+    const { keys, blockedKeys, drawGuides, roundMark, taperedMark } = window.keyboardGeometry;
+    drawGuides(keyboard.querySelector('.drawing-keys'), keyboard.querySelector('.drawing-crosses'), true);
+    const palette = [
+      '#ff1744', '#ff00a8', '#bd00ff', '#6800ff', '#004dff',
+      '#008fff', '#00a879', '#00b412', '#ff5600', '#d29c00'
+    ];
+    const glyphScale = 696 / 1950;
+    const glyphStrokeWidth = 4;
+    const cellGap = 24;
+    // Space lifts the pen. Every other mapped key can contribute ink up to its outer radius.
+    const strokePoints = Array.from(keys, ([code, point]) =>
+      code === 'Space' || blockedKeys.has(code) ? null : point).filter(Boolean);
+    const edge = glyphStrokeWidth / 2;
+    const inkLeft = Math.min(...strokePoints.map(point => point.x - point.radius)) - edge;
+    const inkTop = Math.min(...strokePoints.map(point => point.y - point.radius)) - edge;
+    const inkRight = Math.max(...strokePoints.map(point => point.x + point.radius)) + edge;
+    const inkBottom = Math.max(...strokePoints.map(point => point.y + point.radius)) + edge;
+    const frameWidth = (inkRight - inkLeft) * glyphScale;
+    const frameHeight = (inkBottom - inkTop) * glyphScale;
+    const cellWidth = frameWidth + cellGap;
+    const cellHeight = frameHeight + cellGap;
+    const pickWordColor = createColorPicker(palette);
+    let previousPoint = null;
+    let activeWord = null;
+    let activeOffset = 0;
+    const strokesWithoutText = [];
+    let pendingWord = null;
+    let deletionRange = null;
+    let compositionWord = null;
+    let composing = false;
+    let lastColor = null;
+    let previousText = '';
+    let characterWords = [];
+    let previewFrame = null;
+    let followPreview = false;
+    const colorStyles = document.createElement('style');
+    colorStyles.textContent = palette.map((color, index) =>
+      `#typed-text::highlight(word-${index}) { color: ${color}; }`).join('');
+    document.head.append(colorStyles);
+
+    function createColorPicker(colors) {
+      const rgb = new Map(colors.map(color => [color, color.slice(1).match(/../g).map(channel => parseInt(channel, 16))]));
+      const recentColors = [];
+      const distance = (a, b) => rgb.get(a).reduce((sum, channel, index) =>
+        sum + (channel - rgb.get(b)[index]) ** 2, 0);
+      return previousColor => {
+        const reference = [previousColor, ...recentColors.slice(-2)].filter(Boolean);
+        let choices = colors.filter(color => color !== previousColor && !recentColors.includes(color));
+        if (reference.length) {
+          const contrast = color => Math.min(...reference.map(other => distance(color, other)));
+          choices = choices.sort((a, b) => contrast(b) - contrast(a)).slice(0, 3);
+        }
+        const color = choices[Math.floor(Math.random() * choices.length)];
+        recentColors.push(color);
+        if (recentColors.length > 6) recentColors.shift();
+        return color;
+      };
+    }
+
+    function newWord(previousColor) {
+      return { color: pickWordColor(previousColor), paths: [] };
+    }
+
+    function focusInput() {
+      typedText.focus({ preventScroll: true });
+    }
+
+    function plainText() {
+      return typedText.innerText.replaceAll('\u00a0', ' ');
+    }
+
+    // Keep the browser's actual text and caret. Highlights color ranges without rewriting the editor.
+    function textRuns(value) {
+      const walker = document.createTreeWalker(typedText, NodeFilter.SHOW_TEXT);
+      const runs = [];
+      let offset = 0;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.data.replaceAll('\u00a0', ' ');
+        if (!text) continue;
+        const start = value.indexOf(text, offset);
+        if (start < 0) continue;
+        runs.push({ node, start });
+        offset = start + text.length;
+      }
+      return runs;
+    }
+
+    function highlightWords(value) {
+      if (!window.CSS?.highlights || !window.Highlight) return;
+      const highlights = new Map(palette.map(color => [color, new Highlight()]));
+      for (const { node, start } of textRuns(value)) {
+        for (let left = 0; left < node.length;) {
+          const word = characterWords[start + left];
+          let right = left + 1;
+          while (right < node.length && characterWords[start + right] === word) right++;
+          if (word) {
+            const range = document.createRange();
+            range.setStart(node, left);
+            range.setEnd(node, right);
+            highlights.get(word.color).add(range);
+          }
+          left = right;
+        }
+      }
+      for (const [index, color] of palette.entries()) CSS.highlights.set(`word-${index}`, highlights.get(color));
+    }
+
+    function caretOffset() {
+      const selection = window.getSelection();
+      const run = textRuns(previousText).find(({ node }) => node === selection?.anchorNode);
+      return run ? run.start + selection.anchorOffset : previousText.length;
+    }
+
+    function liftPen() {
+      if (activeWord?.paths.length && !characterWords.includes(activeWord)) {
+        strokesWithoutText.push({ offset: activeOffset, word: activeWord });
+      }
+      activeWord = null;
+      previousPoint = null;
+      schedulePreview();
+    }
+
+    function syncText(event) {
+      if (composing || event?.isComposing) return;
+      const value = plainText();
+      const activeHadText = activeWord && characterWords.includes(activeWord);
+      const deleted = deletionRange;
+      deletionRange = null;
+      let start = 0;
+      while (start < value.length && value[start] === previousText[start]) start++;
+      let oldEnd = previousText.length;
+      let newEnd = value.length;
+      while (oldEnd > start && newEnd > start && previousText[oldEnd - 1] === value[newEnd - 1]) {
+        oldEnd--;
+        newEnd--;
+      }
+      // The browser's deletion range distinguishes identical words at different positions.
+      if (event?.inputType?.startsWith('delete') && deleted &&
+          value === previousText.slice(0, deleted.start) + previousText.slice(deleted.end)) {
+        start = newEnd = deleted.start;
+        oldEnd = deleted.end;
+      }
+      const moveOffset = offset => offset <= start ? offset :
+        offset >= oldEnd ? offset + newEnd - oldEnd : newEnd;
+      for (const stroke of strokesWithoutText) stroke.offset = moveOffset(stroke.offset);
+      activeOffset = moveOffset(activeOffset);
+      const retained = characterWords.slice(0, start).concat(Array(newEnd - start), characterWords.slice(oldEnd));
+      characterWords = Array(value.length);
+      const assigned = new Set();
+      let previousColor = null;
+      let incoming = pendingWord ?? compositionWord;
+      pendingWord = null;
+      for (const { 0: token, index } of value.matchAll(/\S+/gu)) {
+        const end = index + token.length;
+        const existing = retained.slice(index, end).find(word => word && !assigned.has(word));
+        const added = !existing && incoming && !assigned.has(incoming) && index < newEnd && end > start
+          ? incoming : null;
+        const word = existing ?? added ?? newWord(previousColor);
+        assigned.add(word);
+        if (added) incoming = null;
+        previousColor = word.color;
+        characterWords.fill(word, index, end);
+      }
+      for (let i = strokesWithoutText.length - 1; i >= 0; i--) {
+        if (assigned.has(strokesWithoutText[i].word)) strokesWithoutText.splice(i, 1);
+      }
+      if (activeHadText && !assigned.has(activeWord)) {
+        activeWord = null;
+        previousPoint = null;
+      }
+      previousText = value;
+      highlightWords(value);
+      if (document.activeElement === typedText && caretOffset() === value.length) {
+        typedText.scrollTop = typedText.scrollHeight;
+        followPreview = true;
+      }
+      if (event?.inputType === 'insertParagraph' ||
+          event?.inputType === 'insertLineBreak' || /\s$/u.test(value.slice(start, newEnd))) liftPen();
+      exportButton.disabled = !value.length && !activeWord?.paths.length && !strokesWithoutText.length;
+      schedulePreview();
+    }
+
+    function drawPoint(point) {
+      const caret = caretOffset();
+      if (!activeWord) {
+        activeOffset = caret;
+        activeWord = characterWords[caret - 1] ?? characterWords[caret] ?? newWord(lastColor);
+        lastColor = activeWord.color;
+      }
+      recordPoint(activeWord, point, previousPoint);
+      exportButton.disabled = false;
+      previousPoint = point;
+      if (caret === previousText.length) followPreview = true;
+      schedulePreview();
+    }
+
+    function recordPoint(word, point, from) {
+      const path = document.createElementNS(svgNamespace, 'path');
+      path.setAttribute('fill', word.color);
+      path.setAttribute('d', from ? taperedMark(from, point) : roundMark(point));
+      word.paths.push(path);
+    }
+
+    function graphTokens() {
+      const extra = [...strokesWithoutText];
+      if (activeWord?.paths.length && !characterWords.includes(activeWord)) {
+        extra.push({ offset: activeOffset, word: activeWord });
+      }
+      extra.sort((a, b) => a.offset - b.offset);
+      const tokens = [];
+      let next = 0;
+      for (const { 0: text, index } of previousText.matchAll(/\n|\S+/gu)) {
+        while (next < extra.length && extra[next].offset <= index) {
+          tokens.push({ text: '', word: extra[next++].word });
+        }
+        tokens.push({ text, word: characterWords[index] });
+      }
+      for (; next < extra.length; next++) tokens.push({ text: '', word: extra[next].word });
+      return tokens;
+    }
+
+    function layOutGlyphs(parent, tokens, width, padding, showFrames = false) {
+      const columns = Math.max(1, Math.floor((width - padding * 2) / cellWidth));
+      let row = 0;
+      let column = 0;
+      for (const { text, word } of tokens) {
+        if (text === '\n') {
+          row++;
+          column = 0;
+          continue;
+        }
+        if (column === columns) {
+          row++;
+          column = 0;
+        }
+        const x = padding + column * cellWidth;
+        const y = padding + row * cellHeight;
+        if (word?.paths.length) {
+          const transform =
+            `translate(${x - inkLeft * glyphScale} ${y - inkTop * glyphScale}) scale(${glyphScale})`;
+          if (showFrames) {
+            const guide = document.createElementNS(svgNamespace, 'use');
+            guide.setAttribute('class', 'typewriter-keyboard');
+            guide.setAttribute('href', '#typewriter-guides');
+            guide.setAttribute('transform', transform);
+            parent.append(guide);
+            const box = document.createElementNS(svgNamespace, 'rect');
+            box.setAttribute('class', 'glyph-cell');
+            box.setAttribute('x', x);
+            box.setAttribute('y', y);
+            box.setAttribute('width', frameWidth);
+            box.setAttribute('height', frameHeight);
+            parent.append(box);
+          }
+          const glyph = document.createElementNS(svgNamespace, 'g');
+          glyph.setAttribute('transform', transform);
+          glyph.setAttribute('stroke', word.color);
+          glyph.setAttribute('stroke-width', glyphStrokeWidth);
+          for (const path of word.paths) glyph.append(path.cloneNode());
+          parent.append(glyph);
+        }
+        column++;
+      }
+      return padding * 2 + (row + 1) * cellHeight;
+    }
+
+    function schedulePreview() {
+      if (previewFrame !== null) return;
+      previewFrame = requestAnimationFrame(() => {
+        previewFrame = null;
+        const padding = 36;
+        const scale = Math.min(0.62, paper.clientWidth / (cellWidth + padding * 2));
+        if (!scale) return;
+        const width = paper.clientWidth / scale;
+        const group = document.createElementNS(svgNamespace, 'g');
+        const height = layOutGlyphs(group, graphTokens(), width, padding, true);
+        keyboard.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        keyboard.style.height = `${height * scale}px`;
+        previewLayer.replaceChildren(group);
+        if (followPreview) {
+          paper.scrollTop = paper.scrollHeight;
+          followPreview = false;
+        }
+      });
+    }
+
+    function makeExport() {
+      const padding = 28;
+      const fontSize = 48;
+      const lineHeight = 70;
+      const fontFamily = '"Axo Book", "AxoTRIAL Book", sans-serif';
+      const context = document.createElement('canvas').getContext('2d');
+      context.font = `${fontSize}px ${fontFamily}`;
+      const tokens = Array.from(previousText.matchAll(/\n|[^\S\n]+|\S+/gu), ({ 0: text, index }) => ({
+        text, word: characterWords[index], width: context.measureText(text).width
+      }));
+      const maxTokenWidth = tokens.reduce((max, token) => Math.max(max, token.width), 0);
+      const width = Math.max(2000, Math.ceil(maxTokenWidth) + padding * 2);
+      const lines = [[]];
+      let advance = 0;
+      for (const token of tokens) {
+        if (token.text === '\n' || (advance && advance + token.width > width - padding * 2)) {
+          lines.push([]);
+          advance = 0;
+        }
+        if (token.text === '\n') continue;
+        lines.at(-1).push(token);
+        advance += token.width;
+      }
+
+      const paragraphHeight = lines.length * lineHeight;
+      const drawingTop = padding + paragraphHeight + 24;
+      const svg = document.createElementNS(svgNamespace, 'svg');
+      svg.setAttribute('width', width);
+      svg.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:lang', document.documentElement.lang);
+
+      const characters = document.createElementNS(svgNamespace, 'g');
+      characters.setAttribute('id', 'readable-text');
+      characters.setAttribute('font-family', fontFamily);
+      characters.setAttribute('font-size', fontSize);
+      characters.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
+
+      const strokes = document.createElementNS(svgNamespace, 'g');
+      strokes.setAttribute('id', 'keystroke-text');
+      strokes.setAttribute('transform', `translate(0 ${drawingTop})`);
+      const height = drawingTop + layOutGlyphs(strokes, graphTokens(), width, padding);
+      svg.setAttribute('height', height);
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      for (const [index, line] of lines.entries()) {
+        const text = document.createElementNS(svgNamespace, 'text');
+        text.setAttribute('x', padding);
+        text.setAttribute('y', padding + fontSize + index * lineHeight);
+        for (const token of line) {
+          const span = document.createElementNS(svgNamespace, 'tspan');
+          if (token.word) span.setAttribute('fill', token.word.color);
+          span.textContent = token.text;
+          text.append(span);
+        }
+        characters.append(text);
+      }
+      svg.append(characters, strokes);
+      return new XMLSerializer().serializeToString(svg);
+    }
+
+    function downloadSvg(svg, filename) {
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      const download = document.createElement('a');
+      download.href = url;
+      download.download = filename;
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    exportButton.addEventListener('click', () => {
+      syncText();
+      downloadSvg(makeExport(), 'keys-as-strokes.svg');
+      focusInput();
+    });
+
+    paper.addEventListener('click', focusInput);
+    new ResizeObserver(schedulePreview).observe(paper);
+    typedText.addEventListener('click', liftPen);
+    typedText.addEventListener('input', syncText);
+    typedText.addEventListener('beforeinput', event => {
+      deletionRange = null;
+      if (composing || event.isComposing) return;
+      if (event.inputType?.startsWith('delete')) {
+        const range = event.getTargetRanges?.()[0];
+        if (range) {
+          const runs = textRuns(previousText);
+          const from = runs.find(({ node }) => node === range.startContainer);
+          const to = runs.find(({ node }) => node === range.endContainer);
+          if (from && to) deletionRange = {
+            start: from.start + range.startOffset,
+            end: to.start + range.endOffset
+          };
+        }
+      }
+      if (!event.cancelable ||
+          (event.inputType !== 'insertParagraph' && event.inputType !== 'insertLineBreak')) return;
+      event.preventDefault();
+      drawPoint(keys.get('Enter'));
+    });
+    typedText.addEventListener('compositionstart', () => {
+      composing = true;
+      compositionWord = activeWord;
+    });
+    typedText.addEventListener('compositionend', () => {
+      composing = false;
+      if (!compositionWord) compositionWord = activeWord;
+      syncText();
+      compositionWord = null;
+    });
+    typedText.addEventListener('keydown', event => {
+      pendingWord = null;
+      if (event.key === 'Backspace' || event.key === 'Delete' ||
+          event.code === 'Backspace' || event.code === 'Delete') return;
+      if ((event.metaKey || event.ctrlKey) && event.key !== 'Meta' && event.key !== 'Control') return;
+      const inComposition = composing || event.isComposing || event.keyCode === 229;
+      if (event.key === 'Enter' || event.code === 'Enter' || event.code === 'NumpadEnter') {
+        if (inComposition) return;
+        event.preventDefault();
+        if (!event.repeat) drawPoint(keys.get(event.code === 'NumpadEnter' ? 'NumpadEnter' : 'Enter'));
+        return;
+      }
+      if (event.code === 'Space' || event.key === ' ' || event.key === '\u3000') {
+        if (!inComposition && !event.repeat) liftPen();
+        return;
+      }
+      if (inComposition && /^(Escape|Arrow\w+|[1-9])$/.test(event.key)) return;
+
+      let code = keys.has(event.code) ? event.code : event.key === 'Clear' ? 'NumLock' : event.key;
+      if (!keys.has(code) && /^[a-z]$/i.test(event.key)) code = 'Key' + event.key.toUpperCase();
+      if (!keys.has(code) && event.keyCode === 27) code = 'Escape';
+      if (!keys.has(code) && event.keyCode >= 112 && event.keyCode <= 130) {
+        code = `F${event.keyCode - 111}`;
+      }
+      if (!inComposition && /^(Tab|Escape|F(?:[1-9]|1[0-9]))$/.test(code)) event.preventDefault();
+      if (blockedKeys.has(code)) return;
+      const point = keys.get(code);
+      if (point && !event.repeat) drawPoint(point);
+      if (event.key.length === 1 || inComposition) pendingWord = activeWord;
+      if (inComposition && activeWord) compositionWord = activeWord;
+    });
+
+    if (!typedText.closest('[hidden]')) focusInput();
+  </script>
+  <script src="keyboard-drawing.js"></script>
+  <script src="keyboard-game.js"></script>
+</body>
+</html>
