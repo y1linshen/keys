@@ -1,6 +1,7 @@
 (function () {
   const editor = document.querySelector('#typed-text');
   const drawing = document.querySelector('#drawing');
+  const canvas = drawing.querySelector('#drawing-canvas');
   const hint = drawing.querySelector('#drawing-hint');
   const keycaps = drawing.querySelector('.drawing-keys');
   const crosses = drawing.querySelector('.drawing-crosses');
@@ -66,6 +67,17 @@
     ink.replaceChildren();
     previousPoint = null;
     activeStroke = undefined;
+    focusMode('drawing');
+  });
+
+  drawing.querySelector('#export-frame').addEventListener('click', () => {
+    const { width, height } = canvas.viewBox.baseVal;
+    const frame = document.createElementNS(canvas.namespaceURI, 'svg');
+    frame.setAttribute('viewBox', canvas.getAttribute('viewBox'));
+    frame.setAttribute('width', width);
+    frame.setAttribute('height', height);
+    frame.append(ink.cloneNode(true));
+    downloadSvg(new XMLSerializer().serializeToString(frame), 'keys-as-strokes-frame.svg');
     focusMode('drawing');
   });
 
