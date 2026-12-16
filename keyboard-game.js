@@ -145,12 +145,6 @@
   document.addEventListener('keydown', event => {
     if (game.hidden || event.defaultPrevented || event.isComposing ||
         event.metaKey || event.ctrlKey || event.altKey) return;
-    // Space restarts even if the mode selector or another control has focus.
-    if (event.code === 'Space' || event.key === ' ' || event.key === '\u3000') {
-      event.preventDefault();
-      if (!event.repeat) restartGame();
-      return;
-    }
     if (event.target.closest?.('button')) return;
     if (!playable.test(event.code) || !keys.has(event.code)) return;
     event.preventDefault();

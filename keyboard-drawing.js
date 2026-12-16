@@ -1,13 +1,11 @@
 (function () {
   const editor = document.querySelector('#typed-text');
   const drawing = document.querySelector('#drawing');
-  const canvas = drawing.querySelector('#drawing-canvas');
   const hint = drawing.querySelector('#drawing-hint');
-  const exportFrame = document.querySelector('#export-frame');
   const keycaps = drawing.querySelector('.drawing-keys');
   const crosses = drawing.querySelector('.drawing-crosses');
   const ink = drawing.querySelector('.drawing-ink');
-  const modeButtons = document.querySelectorAll('#mode-switch button');
+  const modeButtons = document.querySelectorAll('#mode-switch button:not([hidden])');
   const outlineToggle = document.querySelector('#keyboard-outline-toggle');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const { keys, blockedKeys, drawGuides, roundMark, taperedMark } = window.keyboardGeometry;
@@ -64,15 +62,11 @@
     });
   }
 
-  exportFrame.addEventListener('click', () => {
-    const { width, height } = canvas.viewBox.baseVal;
-    const frame = document.createElementNS(canvas.namespaceURI, 'svg');
-    frame.setAttribute('viewBox', canvas.getAttribute('viewBox'));
-    frame.setAttribute('width', width);
-    frame.setAttribute('height', height);
-    frame.append(ink.cloneNode(true));
-    downloadSvg(new XMLSerializer().serializeToString(frame), 'keys-as-strokes-frame.svg');
-    drawing.focus({ preventScroll: true });
+  drawing.querySelector('#clear-drawing').addEventListener('click', () => {
+    ink.replaceChildren();
+    previousPoint = null;
+    activeStroke = undefined;
+    focusMode('drawing');
   });
 
   document.addEventListener('keydown', event => {
@@ -86,8 +80,8 @@
     }
 
     const code = keys.has(event.code) ? event.code : event.key === 'Clear' ? 'NumLock' : event.key;
-    // Leave a keyboard exit from the drawing canvas.
-    if (code === 'Tab' && event.shiftKey) return;
+    // Tab navigates the page without adding ink.
+    if (code === 'Tab') return;
     if (blockedKeys.has(code)) {
       event.preventDefault();
       return;

@@ -238,27 +238,34 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
     }
     #game-result[data-result="success"] #game-result-card { background: #00f83a; }
     #typed-text {
-      position: absolute; inset: 5px 100px auto 12px; z-index: 1;
+      position: absolute; inset: 5px 168px auto 12px; z-index: 1;
       min-height: 1.16em; max-height: calc(30dvh - 9px); overflow: auto;
       font-size: clamp(24px, 3vw, 46px); line-height: 1.16;
       white-space: break-spaces; word-break: break-all; outline: 0;
       caret-color: #181818; scrollbar-width: none;
     }
-    #export, #export-frame, #game-restart {
-      position: absolute; z-index: 2; top: 12px; right: 12px; padding: 4px 0; border: 0;
+    .pane-actions {
+      position: absolute; z-index: 2; top: 12px; right: 12px;
+      display: flex; gap: 14px;
+    }
+    .pane-actions button {
+      padding: 4px 0; border: 0;
       background: transparent; color: #f00; font-family: inherit;
       font-size: clamp(18.75px, 3.75vw, 25px); line-height: 1.2;
       white-space: nowrap; cursor: pointer;
     }
     #export:disabled { color: #777; cursor: default; }
-    #paper { position: absolute; inset: 30dvh 0 0; overflow: auto; scrollbar-gutter: stable; }
+    #paper {
+      position: absolute; inset: 30dvh 0 0; overflow: auto;
+      scrollbar-gutter: stable; overflow-anchor: none;
+    }
     #keyboard { display: block; width: 100%; }
     .glyph-cell {
       fill: none; stroke: #b0b0b0; stroke-width: 1px;
       stroke-dasharray: 5px 4px; vector-effect: non-scaling-stroke;
     }
     #mode-switch:not([hidden]) {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 150px));
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 150px);
       justify-content: center; gap: 12px;
       padding: 10px 12px max(12px, env(safe-area-inset-bottom));
     }
@@ -270,10 +277,11 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
       line-height: 1.2;
     }
     #mode-switch button[aria-pressed="true"] { background: #f00; }
-    #mode-switch button:focus-visible, #export:focus-visible, #export-frame:focus-visible,
-    #game-restart:focus-visible, #keyboard-outline-toggle:focus-visible {
+    #mode-switch button:focus-visible, .pane-actions button:focus-visible,
+    #keyboard-outline-toggle:focus-visible {
       outline: 2px solid #181818; outline-offset: 3px;
     }
+    #paper:focus-visible { outline: 2px solid #181818; outline-offset: -2px; }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       #mode-switch button:hover { animation: shake 280ms ease-in-out; }
     }
@@ -287,13 +295,13 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
 <body>
   <header class="view-controls">
     <button id="keyboard-outline-toggle" type="button" role="switch" aria-checked="true"
-            aria-label="Show keyboard outlines" title="Show keyboard outlines"></button>
+            aria-label="Show keyboard outlines"></button>
   </header>
   <main>
     <section id="typewriter" aria-label="Typewriter" hidden>
       <div id="typed-text" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true"
            aria-label="Type here" spellcheck="false" autocapitalize="off" autocorrect="off"></div>
-      <div id="paper" role="region" aria-label="Keystroke preview">
+      <div id="paper" tabindex="0" role="region" aria-label="Keystroke preview">
         <svg id="keyboard" viewBox="10 10 1940 514" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <g id="typewriter-guides">
@@ -304,7 +312,10 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
           <g id="keystroke-preview"></g>
         </svg>
       </div>
-      <button id="export" type="button" aria-label="Export SVG" disabled>Export</button>
+      <div class="pane-actions">
+        <button id="clear-typewriter" type="button">Clear</button>
+        <button id="export" type="button" aria-label="Export SVG" disabled>Export</button>
+      </div>
     </section>
     <section id="drawing" tabindex="-1" aria-label="Drawing" aria-describedby="drawing-hint">
       <figure class="drawing-layout">
@@ -316,11 +327,13 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
           <g class="drawing-crosses"></g>
         </svg>
       </figure>
-      <button id="export-frame" type="button">Export</button>
+      <div class="pane-actions">
+        <button id="clear-drawing" type="button">Clear</button>
+      </div>
     </section>
     <section id="game" tabindex="-1" aria-label="Game" aria-describedby="game-instructions" hidden>
       <figure class="game-layout">
-        <figcaption id="game-instructions">Press nearby keys to draw from START to FINISH. Avoid the red bombs. Press Space to restart.</figcaption>
+        <figcaption id="game-instructions">Press nearby keys to draw from START to FINISH. Avoid the red bombs.</figcaption>
         <svg id="game-board" viewBox="0 0 1950 530" aria-hidden="true">
           <g id="game-keys"></g>
           <g id="game-markers"></g>
@@ -333,14 +346,18 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
       <div id="game-result" aria-hidden="true" hidden>
         <div id="game-result-card"></div>
       </div>
-      <button id="game-restart" type="button">Restart</button>
+      <div class="pane-actions">
+        <button id="game-restart" type="button">Restart</button>
+      </div>
     </section>
   </main>
-  <nav id="mode-switch" aria-label="Mode">
-    <button type="button" aria-controls="typewriter" aria-pressed="false">Typewriter</button>
-    <button type="button" aria-controls="drawing" aria-pressed="true">Drawing</button>
-    <button type="button" aria-controls="game" aria-pressed="false">Game!</button>
-  </nav>
+  <footer>
+    <nav id="mode-switch" aria-label="Mode">
+      <button type="button" aria-controls="typewriter" aria-pressed="false">Typewriter</button>
+      <button type="button" aria-controls="drawing" aria-pressed="true">Drawing</button>
+      <button type="button" aria-controls="game" aria-pressed="false" hidden>Game!</button>
+    </nav>
+  </footer>
   <script src="keyboard-geometry.js"></script>
   <script>
     const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -554,7 +571,7 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
 
     function graphTokens() {
       const extra = [...strokesWithoutText];
-      if (activeWord?.paths.length && !characterWords.includes(activeWord)) {
+      if (!composing && activeWord?.paths.length && !characterWords.includes(activeWord)) {
         extra.push({ offset: activeOffset, word: activeWord });
       }
       extra.sort((a, b) => a.offset - b.offset);
@@ -624,12 +641,16 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
         if (!scale) return;
         const width = paper.clientWidth / scale;
         const group = document.createElementNS(svgNamespace, 'g');
-        const height = layOutGlyphs(group, graphTokens(), width, padding, true);
+        const tokens = graphTokens().filter(({ text, word }) => text === '\n' || word?.paths.length);
+        const height = layOutGlyphs(group, tokens, width, padding, true);
         keyboard.setAttribute('viewBox', `0 0 ${width} ${height}`);
         keyboard.style.height = `${height * scale}px`;
         previewLayer.replaceChildren(group);
         if (followPreview) {
-          paper.scrollTop = paper.scrollHeight;
+          const lastFrameBottom = (height - padding - cellGap) * scale;
+          if (lastFrameBottom > paper.scrollTop + paper.clientHeight) {
+            paper.scrollTop = Math.ceil(lastFrameBottom - paper.clientHeight);
+          }
           followPreview = false;
         }
       });
@@ -708,6 +729,17 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
       focusInput();
     });
 
+    document.querySelector('#clear-typewriter').addEventListener('click', () => {
+      previousPoint = activeWord = pendingWord = deletionRange = compositionWord = null;
+      strokesWithoutText.length = 0;
+      activeOffset = 0;
+      typedText.replaceChildren();
+      focusInput();
+      syncText();
+      followPreview = false;
+      typedText.scrollTop = paper.scrollTop = 0;
+    });
+
     paper.addEventListener('click', focusInput);
     new ResizeObserver(schedulePreview).observe(paper);
     typedText.addEventListener('click', liftPen);
@@ -766,7 +798,7 @@ ABIADAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAQAAc=") format("opentype");
       if (!keys.has(code) && event.keyCode >= 112 && event.keyCode <= 130) {
         code = `F${event.keyCode - 111}`;
       }
-      if (!inComposition && /^(Tab|Escape|F(?:[1-9]|1[0-9]))$/.test(code)) event.preventDefault();
+      if (!inComposition && /^(Escape|F(?:[1-9]|1[0-9]))$/.test(code)) event.preventDefault();
       if (blockedKeys.has(code)) return;
       const point = keys.get(code);
       if (point && !event.repeat) drawPoint(point);
